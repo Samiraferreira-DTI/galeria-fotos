@@ -1,0 +1,17 @@
+.footer {
+  background-color: #0f172a;
+  color: #9ca3af;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+
+  p {
+    margin: 0;
+  }
+
+  /* Responsividade para mobile */
+  @media (max-width: 480px) {
+    font-size: 0.8rem;
+    padding: 0.8rem 0.5rem;
+  }
+}

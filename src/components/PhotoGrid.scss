@@ -1,0 +1,104 @@
+.gallery {
+  margin-top: 1rem;
+}
+
+.no-results {
+  text-align: center;
+  color: #6b7280;
+  font-size: 1rem;
+  margin-top: 2rem;
+}
+
+.photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+
+  /* Responsividade para desktop grande */
+  @media (min-width: 1200px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Responsividade para desktop/tablet grande */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* Responsividade para tablet/mobile grande */
+  @media (min-width: 480px) and (max-width: 767px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  /* Responsividade para mobile pequeno */
+  @media (max-width: 479px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.photo-card {
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
+
+    img {
+      transform: scale(1.05);
+    }
+  }
+
+  /* Em mobile, reduzir efeito hover para melhor UX */
+  @media (max-width: 768px) {
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.photo-wrapper {
+  overflow: hidden;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+
+  /* Altura adaptativa para diferentes telas */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    height: 200px;
+  }
+
+  @media (min-width: 1200px) {
+    height: 220px;
+  }
+
+  @media (max-width: 479px) {
+    height: 250px; /* Maior em mobile para melhor visualização */
+  }
+}
+
+.photo-title {
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+
+  /* Responsividade do texto */
+  @media (max-width: 480px) {
+    font-size: 0.95rem;
+    padding: 0.6rem 0.8rem 0.8rem;
+  }
+}
